@@ -1,0 +1,15 @@
+# Archivos de macOS
+.DS_Store
+
+# Archivos de IDEs / Editores de Código
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+*.code-workspace
+
+# Archivos de compilación o de log
+build/
+dist/
+logs/
+*.log
