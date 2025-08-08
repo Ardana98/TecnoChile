@@ -57,6 +57,33 @@ body {
   flex-direction: column;
   min-height: 100vh;
 }
+/*
+  Ajustes para el Carousel en index.html
+*/
+#hero {
+  margin-top: -84px; /* Elimina el espacio superior del hero (si tu navbar es fijo) */
+  padding-top: 84px;
+}
+#hero.carousel-item{
+    height: 350px; /* Altura fija para el carrusel */
+}
+
+#hero.carousel-item img {
+  width: 100%;
+  object-fit: cover;
+  object-position: center; /* Asegura que la parte central de la imagen sea visible */
+}
+
+/* Media Query para dispositivos móviles y tablets pequeñas */
+@media (max-width: 767.98px) {
+  #hero.carousel-item {
+    height: auto; /* Reduce la altura del carrusel en pantallas más pequeñas */
+  }
+    #hero.carousel-item img {
+        height: auto; /* Ajusta la altura de las imágenes para pantallas pequeñas */
+        object-fit: contain; /* Mantiene el recorte de la imagen */
+    }
+}
 
 .container {
   max-width: 1200px;
@@ -65,13 +92,14 @@ body {
 }
 @media (max-width: 768px) {
   .container {
-    max-width: 100%;
+    /* max-width: 100%; */
+    padding: 0 10px;
   }
 }
 
 .main-content {
   flex-grow: 1;
-  padding-top: 84px;
+  /* padding-top: 84px; */
   padding-bottom: 32px;
 }
 
@@ -96,12 +124,4 @@ body {
 .main-footer .social-links a img {
   width: 30px;
   height: 30px;
-}
-.featured-products-section, .catalog-page-section, .about-page-section {
-  padding: 32px 0;
-}
-.featured-products-section h2, .catalog-page-section h2, .about-page-section h2 {
-  text-align: center;
-  margin-bottom: 32px;
-  font-size: 2rem;
 }

@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inicio - TecnoChile</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:ital,wght@0,100..700;1,100..700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+
+</head>
+
+<body class="d-flex flex-column min-vh-100">
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="index.html">
+                <img src="assets/img/logo3.png" alt="Logo TecnoChile" class="d-inline-block align-text-center"
+                    width="auto" height="40">
+                TecnoChile
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="index.html">Inicio</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="catalogo.html">Catálogo</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="acerca.html">Nosotros</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="contacto.html">Contacto</a>
+                    </li>
+                    <li class="nav-item ms-lg-3">
+                        <button class="btn btn-outline-info position-relative" type="button" data-bs-toggle="offcanvas"
+                            data-bs-target="#cartOffcanvas" aria-controls="cartOffcanvas">
+                            <i class="bi bi-cart4 fs-5"></i>
+                            <span id="cartItemsCountBadge"
+                                class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+                                0
+                                <span class="visually-hidden">Productos en el carrito</span>
+                            </span>
+                        </button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <main class="flex-grow-1 pt-5 mt-3">
+        <section id="hero">
+            <div id="heroCarousel" class="carousel slide" data-bs-ride="carousel">
+                <div class="carousel-inner">
+                    <div class="carousel-item active">
+                        <img src="assets/img/NUEVO_BANNER_DESKTOP_ULTIMAS_UNIDADES_CL.jpeg"
+                            class="d-block w-100 img-fluid" alt="promo últimas unidades">
+                    </div>
+                    <div class="carousel-item">
+                        <img src="assets/img/BANNER_DESKTOP_DIA_DEL_NINO_CL.jpeg"
+                            class="d-block w-100 img-fluid" alt="promo dia del niño">
+                    </div>
+                    <div class="carousel-item">
+                        <img src="assets/img/abstract-luxury-gradient-blue-background-smooth-dark-blue-with-black-vignette-studio-banner_1258-63486.jpeg"
+                            class="d-block w-100 img-fluid" alt="Compromiso Sostenible">
+                    </div>
+                </div>
+                <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Previous</span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+                    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Next</span>
+                </button>
+            </div>
+        </section>
+
+        <section id="about" class="py-5 bg-light">
+            <div class="container">
+                <h2 class="mb-4 text-center">Acerca de "TecnoChile"</h2>
+                <div class="row align-items-center">
+                    <div class="col-md-6 mb-3 mb-md-0 text-center text-md-start">
+                        <img src="assets/img/eco.webp" class="img-fluid rounded" alt="Acerca de TecnoChile"
+                            data-bs-toggle="tooltip" data-bs-placement="top" title="¡Síguenos en redes sociales!">
+                    </div>
+                    <div class="col-md-6">
+                        <p>Somos un grupo de jóvenes emprendedores apasionados por la tecnología y la sostenibilidad.
+                            Nuestro objetivo principal con "TecnoChile" es ofrecer una alternativa de consumo
+                            responsable para dispositivos electrónicos.</p>
+                        <p>Creemos firmemente en la economía circular y en dar una segunda vida a equipos de calidad,
+                            reduciendo así la huella de carbono y el impacto ambiental de la producción masiva de nuevos
+                            aparatos.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="featured-products" class="py-5">
+            <div class="container">
+                <h2 class="mb-4 text-center">Nuestros productos destacados</h2>
+                <div class="row row-cols-1 row-cols-md-3 g-4" id="featuredProductsContainer">
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="main-footer">
+        <div class="container text-center">
+            <div class="footer-info mb-3">
+                <p class="mb-1">&copy; 2025 TecnoChile. Todos los derechos reservados.</p>
+                <p class="mb-0">Diseñado por Daniela Rodríguez</p>
+            </div>
+            <div class="social-links d-flex justify-content-center gap-3 mx-auto">
+                <a href="https://instagram.com" target="_blank" aria-label="Instagram" class="text-white">
+                    <img src="assets/img/i.png" alt="Instagram" width="30" height="30">
+                </a>
+                <a href="https://facebook.com" target="_blank" aria-label="Facebook" class="text-white">
+                    <img src="assets/img/f.png" alt="Facebook" width="30" height="30">
+                </a>
+                <a href="https://linkedin.com" target="_blank" aria-label="LinkedIn" class="text-white">
+                    <img src="assets/img/l.png" alt="LinkedIn" width="30" height="30">
+                </a>
+            </div>
+        </div>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-ndDqU0Gzau9qJ1lfW4pNLlhNTkCfHzAVBReH9diLvGRem5+R9g2FzA8ZGN954O5Q"
+        crossorigin="anonymous"></script>
+    <script src="assets/js/main.js"></script>
+</body>
+
+</html>
