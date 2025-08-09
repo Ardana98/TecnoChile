@@ -1,7 +1,7 @@
-// assets/js/main.js
+
 console.log("main.js cargado correctamente!");
 
-// Array de productos (Requerimiento 1)
+// Array de productos 
 const products = [
     {
         id: "prod-smartphone-003",
@@ -154,7 +154,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
-    // --- Lógica para el punto 5: Saludo al Cliente ---
+    // --- Lógica Saludo al Cliente ---
     const clientNameForm = document.getElementById('clientNameForm');
     const clientNameInput = document.getElementById('clientNameInput');
     const clientSurnameInput = document.getElementById('clientSurnameInput');
@@ -204,14 +204,14 @@ document.addEventListener('DOMContentLoaded', () => {
                 localStorage.setItem('clientName', name);
                 localStorage.setItem('clientSurname', surname);
                 renderClientGreeting();
-                clientNameModal.hide(); // Cierra el modal
+                clientNameModal.hide(); 
             } else {
                 alert('Por favor, ingresa tu nombre y apellido.');
             }
         });
     }
 
-    // Evento para limpiar el formulario del modal cuando se cierra
+    
     if (clientNameModalElement) {
         clientNameModalElement.addEventListener('hidden.bs.modal', () => {
             if (clientNameForm) {
@@ -384,7 +384,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
     
-    // --- NUEVA LÓGICA: Sincronización del carrito entre pestañas (páginas) ---
+    // --- Sincronización del carrito entre pestañas (páginas) ---
     window.addEventListener('storage', (event) => {
         if (event.key === 'shoppingCart') {
             console.log("Cambio en localStorage detectado. Sincronizando carrito.");
@@ -559,7 +559,6 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // Asegura que el botón del carrito en el navbar pueda abrir el offcanvas en cualquier página.
     if (cartButton && cartOffcanvas) {
         cartButton.addEventListener('click', () => {
             cartOffcanvas.show();
