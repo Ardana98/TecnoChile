@@ -154,6 +154,72 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
+    // --- Lógica para el punto 5: Saludo al Cliente ---
+    const clientNameForm = document.getElementById('clientNameForm');
+    const clientNameInput = document.getElementById('clientNameInput');
+    const clientSurnameInput = document.getElementById('clientSurnameInput');
+    const clientNameDisplay = document.getElementById('clientNameDisplay');
+    const clientNameButton = document.getElementById('clientNameButton');
+    const clientNameModalElement = document.getElementById('clientNameModal');
+    const clientNameModal = clientNameModalElement ? new bootstrap.Modal(clientNameModalElement) : null;
+
+    // Función para mostrar el saludo y gestionar el botón en el navbar
+    const renderClientGreeting = () => {
+        const storedName = localStorage.getItem('clientName');
+        const storedSurname = localStorage.getItem('clientSurname');
+        const nameDisplayElements = document.querySelectorAll('#clientNameDisplay, #clientNameDisplayMobile');
+        const nameButtonElements = document.querySelectorAll('#clientNameButton, #clientNameButtonMobile');
+
+
+        if (storedName && storedSurname) {
+            nameDisplayElements.forEach(el => {
+                el.textContent = `Hola, ${storedName} ${storedSurname}!`;
+            });
+            nameButtonElements.forEach(el => {
+                el.innerHTML = `<i class="bi bi-pencil-fill"></i>`;
+            });
+        } else {
+            nameDisplayElements.forEach(el => {
+                el.textContent = '¡Hola, cliente!';
+            });
+            nameButtonElements.forEach(el => {
+                el.innerHTML = `<i class="bi bi-person-circle"></i>`;
+            });
+        }
+    };
+
+    // Muestra el saludo inicial al cargar la página
+    if (clientNameDisplay && clientNameButton) {
+        renderClientGreeting();
+    }
+
+    // Maneja el envío del formulario del modal
+    if (clientNameForm && clientNameModal) {
+        clientNameForm.addEventListener('submit', (event) => {
+            event.preventDefault();
+            const name = clientNameInput.value.trim();
+            const surname = clientSurnameInput.value.trim();
+
+            if (name && surname) {
+                localStorage.setItem('clientName', name);
+                localStorage.setItem('clientSurname', surname);
+                renderClientGreeting();
+                clientNameModal.hide(); // Cierra el modal
+            } else {
+                alert('Por favor, ingresa tu nombre y apellido.');
+            }
+        });
+    }
+
+    // Evento para limpiar el formulario del modal cuando se cierra
+    if (clientNameModalElement) {
+        clientNameModalElement.addEventListener('hidden.bs.modal', () => {
+            if (clientNameForm) {
+                clientNameForm.reset();
+            }
+        });
+    }
+
     // --- Referencias a elementos del DOM ---
     const productsGrid = document.getElementById('productsGrid');
     const productDetailModalElement = document.getElementById('productDetailModal');
@@ -181,10 +247,12 @@ document.addEventListener('DOMContentLoaded', () => {
     const successSendModal = successSendModalElement ? new bootstrap.Modal(successSendModalElement) : null;
     const sentEmailDisplay = document.getElementById('sentEmailDisplay');
     const contactForm = document.getElementById('contactForm');
+    const cartButton = document.getElementById('cartButton');
 
     // --- Funciones del Carrito ---
     function saveCart() {
         localStorage.setItem('shoppingCart', JSON.stringify(cart));
+        updateTotalizerDisplay();
     }
 
     function addToCart(productId, quantity) {
@@ -197,7 +265,6 @@ document.addEventListener('DOMContentLoaded', () => {
             cart.push({ ...productToAdd, quantity });
         }
         saveCart();
-        updateTotalizerDisplay();
         if (cartOffcanvas) {
             cartOffcanvas.show();
         }
@@ -206,7 +273,6 @@ document.addEventListener('DOMContentLoaded', () => {
     function removeItemFromCart(productId) {
         cart = cart.filter(item => item.id !== productId);
         saveCart();
-        updateTotalizerDisplay();
         if (cartOffcanvas) {
             cartOffcanvas.show();
         }
@@ -215,7 +281,6 @@ document.addEventListener('DOMContentLoaded', () => {
     function clearCart() {
         cart = [];
         saveCart();
-        updateTotalizerDisplay();
     }
 
     function updateCartItemQuantity(productId, newQuantity) {
@@ -223,92 +288,113 @@ document.addEventListener('DOMContentLoaded', () => {
         if (item) {
             item.quantity = Math.max(1, newQuantity);
             saveCart();
-            updateTotalizerDisplay();
         }
     }
 
     function updateTotalizerDisplay() {
-        if (!cartItemsList || !cartSummaryDetails || !emptyCartMessage || !clearCartButton || !confirmPurchaseButton || !cartItemsCountBadge) {
+        if (!cartItemsCountBadge) {
             return;
         }
-        cartItemsList.innerHTML = '';
-        cartSummaryDetails.innerHTML = '';
+
+        // Se carga el carrito más reciente de localStorage para asegurar la sincronización.
+        cart = JSON.parse(localStorage.getItem('shoppingCart')) || [];
+
         const totalItemsInCart = cart.reduce((total, item) => total + item.quantity, 0);
+
+        // Muestra el contador de forma consistente en ambas páginas
         cartItemsCountBadge.textContent = totalItemsInCart;
-        cartItemsCountBadge.style.display = totalItemsInCart > 0 ? 'inline-block' : 'none';
-        if (cart.length === 0) {
-            cartSummaryDetails.style.display = 'none';
-            emptyCartMessage.style.display = 'block';
-            clearCartButton.style.display = 'none';
-            confirmPurchaseButton.style.display = 'none';
-            return;
-        }
-        cartSummaryDetails.style.display = 'block';
-        emptyCartMessage.style.display = 'none';
-        clearCartButton.style.display = 'block';
-        confirmPurchaseButton.style.display = 'block';
-        let subtotal = 0;
-        cart.forEach(item => {
-            const itemTotal = item.price * item.quantity;
-            subtotal += itemTotal;
-            const itemDiv = document.createElement('div');
-            itemDiv.classList.add('d-flex', 'justify-content-between', 'align-items-center', 'mb-2', 'py-2', 'border-bottom');
-            itemDiv.innerHTML = `
-                <span>${item.name} (${item.code} x${item.quantity})</span> <div class="d-flex align-items-center">
-                    <input type="number" class="form-control form-control-sm me-2 cart-item-quantity" data-product-id="${item.id}" value="${item.quantity}" min="1" max="99" style="width: 70px;">
-                    <span class="fw-bold me-2">$${Math.round(itemTotal).toLocaleString('es-CL')}</span>
-                    <button class="btn btn-sm btn-outline-danger remove-from-cart-btn" data-product-id="${item.id}">&times;</button>
-                </div>
-            `;
-            cartItemsList.appendChild(itemDiv);
-        });
-        document.querySelectorAll('.remove-from-cart-btn').forEach(button => {
-            button.addEventListener('click', (event) => {
-                const productId = event.currentTarget.dataset.productId;
-                removeItemFromCart(productId);
+        cartItemsCountBadge.style.display = 'inline-block';
+
+        // Lógica para renderizar los detalles del offcanvas, solo si el offcanvas está en la página actual
+        if (cartOffcanvasElement) {
+            if (cartItemsList) cartItemsList.innerHTML = '';
+            if (cartSummaryDetails) cartSummaryDetails.innerHTML = '';
+
+            if (cart.length === 0) {
+                if (cartSummaryDetails) cartSummaryDetails.style.display = 'none';
+                if (emptyCartMessage) emptyCartMessage.style.display = 'block';
+                if (clearCartButton) clearCartButton.style.display = 'none';
+                if (confirmPurchaseButton) confirmPurchaseButton.style.display = 'none';
+                return;
+            }
+            if (cartSummaryDetails) cartSummaryDetails.style.display = 'block';
+            if (emptyCartMessage) emptyCartMessage.style.display = 'none';
+            if (clearCartButton) clearCartButton.style.display = 'block';
+            if (confirmPurchaseButton) confirmPurchaseButton.style.display = 'block';
+            let subtotal = 0;
+            cart.forEach(item => {
+                const itemTotal = item.price * item.quantity;
+                subtotal += itemTotal;
+                const itemDiv = document.createElement('div');
+                itemDiv.classList.add('d-flex', 'justify-content-between', 'align-items-center', 'mb-2', 'py-2', 'border-bottom');
+                itemDiv.innerHTML = `
+                    <span>${item.name} (${item.code} x${item.quantity})</span> <div class="d-flex align-items-center">
+                        <input type="number" class="form-control form-control-sm me-2 cart-item-quantity" data-product-id="${item.id}" value="${item.quantity}" min="1" max="99" style="width: 70px;">
+                        <span class="fw-bold me-2">$${Math.round(itemTotal).toLocaleString('es-CL')}</span>
+                        <button class="btn btn-sm btn-outline-danger remove-from-cart-btn" data-product-id="${item.id}">&times;</button>
+                    </div>
+                `;
+                if (cartItemsList) cartItemsList.appendChild(itemDiv);
             });
-        });
-        document.querySelectorAll('.cart-item-quantity').forEach(input => {
-            input.addEventListener('change', (event) => {
-                const productId = event.currentTarget.dataset.productId;
-                const newQuantity = parseInt(event.currentTarget.value, 10);
-                updateCartItemQuantity(productId, newQuantity);
+            document.querySelectorAll('.remove-from-cart-btn').forEach(button => {
+                button.addEventListener('click', (event) => {
+                    const productId = event.currentTarget.dataset.productId;
+                    removeItemFromCart(productId);
+                });
             });
-        });
-        const netTotal = Math.round(subtotal);
-        const ivaAmount = Math.round(netTotal * IVA_RATE);
-        const subtotalIVAIncluded = netTotal + ivaAmount;
-        let despatchCharge = 0;
-        if (subtotalIVAIncluded < DESPATCH_CHARGE_THRESHOLD) {
-            despatchCharge = Math.round(subtotalIVAIncluded * DESPATCH_CHARGE_RATE);
+            document.querySelectorAll('.cart-item-quantity').forEach(input => {
+                input.addEventListener('change', (event) => {
+                    const productId = event.currentTarget.dataset.productId;
+                    const newQuantity = parseInt(event.currentTarget.value, 10);
+                    updateCartItemQuantity(productId, newQuantity);
+                });
+            });
+            const netTotal = Math.round(subtotal);
+            const ivaAmount = Math.round(netTotal * IVA_RATE);
+            const subtotalIVAIncluded = netTotal + ivaAmount;
+            let despatchCharge = 0;
+            if (subtotalIVAIncluded < DESPATCH_CHARGE_THRESHOLD) {
+                despatchCharge = Math.round(subtotalIVAIncluded * DESPATCH_CHARGE_RATE);
+            }
+            const finalTotal = Math.round(subtotalIVAIncluded + despatchCharge);
+            if (cartSummaryDetails) {
+                cartSummaryDetails.innerHTML = `
+                    <div class="d-flex justify-content-between mb-1">
+                        <span>Subtotal (Neto):</span>
+                        <span class="fw-bold">$${netTotal.toLocaleString('es-CL')}</span>
+                    </div>
+                    <div class="d-flex justify-content-between mb-1">
+                        <span>IVA (19%):</span>
+                        <span class="fw-bold">$${ivaAmount.toLocaleString('es-CL')}</span>
+                    </div>
+                    <div class="d-flex justify-content-between mb-1">
+                        <span>Subtotal (IVA Incluido):</span>
+                        <span class="fw-bold">$${subtotalIVAIncluded.toLocaleString('es-CL')}</span>
+                    </div>
+                    <div class="d-flex justify-content-between mb-1">
+                        <span>Cargo por Despacho (5%):</span>
+                        <span class="fw-bold">$${despatchCharge.toLocaleString('es-CL')}</span>
+                    </div>
+                    <div class="d-flex justify-content-between fs-5 fw-bold mt-2 pt-2 border-top bg-success">
+                        <span>Total Final:</span>
+                        <span>$${finalTotal.toLocaleString('es-CL')}</span>
+                    </div>
+                `;
+            }
         }
-        const finalTotal = Math.round(subtotalIVAIncluded + despatchCharge);
-        cartSummaryDetails.innerHTML = `
-            <div class="d-flex justify-content-between mb-1">
-                <span>Subtotal (Neto):</span>
-                <span class="fw-bold">$${netTotal.toLocaleString('es-CL')}</span>
-            </div>
-            <div class="d-flex justify-content-between mb-1">
-                <span>IVA (19%):</span>
-                <span class="fw-bold">$${ivaAmount.toLocaleString('es-CL')}</span>
-            </div>
-            <div class="d-flex justify-content-between mb-1">
-                <span>Subtotal (IVA Incluido):</span>
-                <span class="fw-bold">$${subtotalIVAIncluded.toLocaleString('es-CL')}</span>
-            </div>
-            <div class="d-flex justify-content-between mb-1">
-                <span>Cargo por Despacho (5%):</span>
-                <span class="fw-bold">$${despatchCharge.toLocaleString('es-CL')}</span>
-            </div>
-            <div class="d-flex justify-content-between fs-5 fw-bold mt-2 pt-2 border-top bg-success">
-                <span>Total Final:</span>
-                <span>$${finalTotal.toLocaleString('es-CL')}</span>
-            </div>
-        `;
     }
+    
+    // --- NUEVA LÓGICA: Sincronización del carrito entre pestañas (páginas) ---
+    window.addEventListener('storage', (event) => {
+        if (event.key === 'shoppingCart') {
+            console.log("Cambio en localStorage detectado. Sincronizando carrito.");
+            updateTotalizerDisplay();
+        }
+    });
 
     // --- Funciones exclusivas de catalogo.html ---
     function renderProducts(productsToRender) {
+        if (!productsGrid) return;
         productsGrid.innerHTML = '';
         productsToRender.forEach(product => {
             const colDiv = document.createElement('div');
@@ -322,7 +408,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     <div class="card-body d-flex flex-column">
                         <h5 class="card-title">${product.name}</h5>
                         <p class="card-text text-info fw-bold fs-5">$${product.price.toLocaleString('es-CL')} + IVA</p>
-                        <button class="btn btn-primary mt-auto" data-bs-toggle="modal"
+                        <button class="btn btn-warning mt-auto" data-bs-toggle="modal"
                             data-bs-target="#productDetailModal" data-product-id="${product.id}">Ver Detalle</button>
                     </div>
                 </div>
@@ -473,12 +559,17 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
+    // Asegura que el botón del carrito en el navbar pueda abrir el offcanvas en cualquier página.
+    if (cartButton && cartOffcanvas) {
+        cartButton.addEventListener('click', () => {
+            cartOffcanvas.show();
+        });
+    }
+
     // --- LLAMADAS INICIALES ---
-    // El código se ejecutará solo si el elemento existe en la página actual.
     if (productsGrid) {
         renderProducts(products); // Renderiza todos los productos al inicio.
 
-        // --- Lógica de Filtrado de Productos por Categoría (Ahora aquí) ---
         if (filterButtons.length > 0) {
             filterButtons.forEach(button => {
                 button.addEventListener('click', () => {
@@ -510,7 +601,7 @@ document.addEventListener('DOMContentLoaded', () => {
                         <div class="card-body d-flex flex-column">
                             <h5 class="card-title">${product.name}</h5>
                             <p class="card-text text-info fw-bold fs-5">$${product.price.toLocaleString('es-CL')}</p>
-                            <a href="catalogo.html" class="btn btn-primary mt-auto">Ver Producto</a>
+                            <a href="catalogo.html" class="btn btn-warning mt-auto">Ver Producto</a>
                         </div>
                     </div>
                 </div>
@@ -520,5 +611,5 @@ document.addEventListener('DOMContentLoaded', () => {
         const tooltipTriggerList = document.querySelectorAll('[data-bs-toggle="tooltip"]')
         const tooltipList = [...tooltipTriggerList].map(tooltipTriggerEl => new bootstrap.Tooltip(tooltipTriggerEl))
     }
-    updateTotalizerDisplay();
+    updateTotalizerDisplay(); // Llamada inicial para mostrar el contador correcto al cargar la página
 });
