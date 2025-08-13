@@ -1,0 +1,141 @@
+[
+    {
+        "id": "prod-smartphone-003",
+        "code": "IPH13",
+        "name": "iPhone 13",
+        "description": "Potente rendimiento con chip A15 Bionic, sistema de cámara dual avanzado y pantalla Super Retina XDR.",
+        "price": 599990,
+        "stock": 5,
+        "imageSrc": "assets/img/i13.jpg",
+        "category": "celulares"
+    },
+    {
+        "id": "prod-tablet-001",
+        "code": "IPDA11",
+        "name": "Ipad Air 11",
+        "description": "Diseño ultradelgado, chip M1 para un rendimiento excepcional y compatibilidad con Apple Pencil y Magic Keyboard.",
+        "price": 549990,
+        "stock": 1,
+        "imageSrc": "assets/img/ipad.jpg",
+        "category": "tablets"
+    },
+    {
+        "id": "prod-laptop-002",
+        "code": "ASUS_TUF_A16",
+        "name": "ASUS TUF Gaming A16",
+        "description": "Laptop gaming robusta con procesador AMD Ryzen, gráficos Radeon y pantalla de alta frecuencia de actualización.",
+        "price": 1299990,
+        "stock": 0,
+        "imageSrc": "assets/img/lasus.jpg",
+        "category": "laptops"
+    },
+    {
+        "id": "prod-smartwatch-001",
+        "code": "GARMV5",
+        "name": "Garmin Vívoactive 5",
+        "description": "Smartwatch GPS con funciones de salud avanzadas, seguimiento de actividad física y duración de batería prolongada.",
+        "price": 399990,
+        "stock": 2,
+        "imageSrc": "assets/img/sw.jpg",
+        "category": "smartwatch"
+    },
+    {
+        "id": "prod-laptop-003",
+        "code": "MBA2015",
+        "name": "Macbook Air 2015",
+        "description": "Ligero y portátil, ideal para tareas diarias. Procesador Intel Core i5 y hasta 12 horas de batería.",
+        "price": 250000,
+        "stock": 10,
+        "imageSrc": "assets/img/mair2015.jpg",
+        "category": "laptops"
+    },
+    {
+        "id": "prod-smartwatch-004",
+        "code": "AWSE6",
+        "name": "Apple Watch Series 6",
+        "description": "Monitoreo de oxígeno en sangre, ECG, y pantalla Retina siempre activa. Conectividad celular opcional.",
+        "price": 218000,
+        "stock": 3,
+        "imageSrc": "assets/img/aw6.jpg",
+        "category": "smartwatch"
+    },
+    {
+        "id": "prod-smartphone-005",
+        "code": "IPH14PM",
+        "name": "iPhone 14 Pro Max",
+        "description": "Dynamic Island, cámara principal de 48MP y detección de accidentes. Batería para todo el día.",
+        "price": 640000,
+        "stock": 8,
+        "imageSrc": "assets/img/ip14.jpg",
+        "category": "celulares"
+    },
+    {
+        "id": "prod-laptop-004",
+        "code": "MBP16",
+        "name": "Macbook Pro 16",
+        "description": "Diseñado para profesionales, con chip M1 Pro/Max, pantalla Liquid Retina XDR y audio de seis parlantes.",
+        "price": 950000,
+        "stock": 4,
+        "imageSrc": "assets/img/mp.jpg",
+        "category": "laptops"
+    },
+    {
+        "id": "prod-laptop-005",
+        "code": "ASUSVIVOPRO",
+        "name": "Notebook Asus Vivobook Pro",
+        "description": "Ideal para creatividad y productividad. Pantalla OLED, procesadores Intel/AMD de alto rendimiento.",
+        "price": 1020000,
+        "stock": 7,
+        "imageSrc": "assets/img/nav.jpg",
+        "category": "laptops"
+    },
+    {
+        "id": "prod-laptop-006",
+        "name": "Notebook Lenovo Thinkpad T14",
+        "description": "Fiabilidad empresarial con seguridad mejorada, ideal para trabajo remoto. Procesadores Intel Core.",
+        "price": 680000,
+        "stock": 0,
+        "imageSrc": "assets/img/nlt.jpg",
+        "category": "laptops"
+    },
+    {
+        "id": "prod-smartphone-006",
+        "code": "SGS23P",
+        "name": "Samsung Galaxy S23 Plus",
+        "description": "Cámara de alta resolución, rendimiento para juegos y diseño elegante. Batería duradera.",
+        "price": 520000,
+        "stock": 6,
+        "imageSrc": "assets/img/sg.jpg",
+        "category": "celulares"
+    },
+    {
+        "id": "prod-tablet-002",
+        "code": "SGTS9P",
+        "name": "Tablet Samsung Galaxy Tab S9 Plus",
+        "description": "Pantalla AMOLED, S Pen incluido y resistencia al agua. Perfecta para entretenimiento y productividad.",
+        "price": 850000,
+        "stock": 9,
+        "imageSrc": "assets/img/ts.jpg",
+        "category": "tablets"
+    },
+    {
+        "id": "prod-laptop-007",
+        "code": "MBA_M2",
+        "name": "MacBook Air M2",
+        "description": "Diseño renovado, chip M2, rendimiento mejorado y batería para todo el día. Muy ligero.",
+        "price": 1199990,
+        "stock": 1,
+        "imageSrc": "assets/img/mair.jpg",
+        "category": "laptops"
+    },
+    {
+        "id": "prod-smartphone-007",
+        "code": "SGS24U",
+        "name": "Samsung S24 Ultra",
+        "description": "Cámara de 200MP, S Pen integrado, y Galaxy AI. El smartphone más avanzado de Samsung.",
+        "price": 999990,
+        "stock": 4,
+        "imageSrc": "assets/img/ss24.jpg",
+        "category": "celulares"
+    }
+]
