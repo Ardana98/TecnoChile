@@ -81,7 +81,7 @@ function renderCart() {
     updateCartBadge();
 }
 
-// Actualiza el contador del carrito en el navbar
+// Actualizar el contador del carrito en el navbar
 function updateCartBadge() {
     const cartItemsCountBadge = document.getElementById('cartItemsCountBadge');
     if (cartItemsCountBadge) {
@@ -91,7 +91,7 @@ function updateCartBadge() {
     }
 }
 
-// Renderiza los productos en la cuadrícula
+// Renderizar los productos en la cuadrícula
 function renderProducts(productsToRender, containerId) {
     const productsGrid = document.getElementById(containerId);
     if (!productsGrid) return;
@@ -128,7 +128,7 @@ function renderProducts(productsToRender, containerId) {
     attachAddToCartEventListeners();
 }
 
-// Genera el mensaje de stock
+// Generar el mensaje de stock
 function renderStockMessage(stock) {
     if (stock === 0) {
         return '<span class="badge bg-danger">AGOTADO</span>';
@@ -138,7 +138,7 @@ function renderStockMessage(stock) {
     return '';
 }
 
-// Asocia los eventos a los botones de "Agregar al Carrito"
+// Asociar los eventos a los botones de "Agregar al Carrito"
 function attachAddToCartEventListeners() {
     document.querySelectorAll('.add-to-cart-btn').forEach(button => {
         button.addEventListener('click', (e) => {
@@ -334,7 +334,7 @@ function saveProduct(event) {
     const productDescription = document.getElementById('productDescription').value;
 
     if (isEditing) {
-        // Actualiza el producto existente
+        // Actualizar el producto existente
         store.products = store.products.map(p => p.id === productId ? { ...p,
             name: productName,
             price: Number(productPrice),
@@ -343,10 +343,10 @@ function saveProduct(event) {
             description: productDescription,
         } : p);
     } else {
-        // Crea un nuevo producto
+        // Crear un nuevo producto
         const newProduct = new Product(
-            'prod-' + productCategory + '-' + Date.now().toString().slice(-4), // ID dinámico
-            'code-' + Date.now().toString().slice(-4), // Código dinámico
+            'prod-' + productCategory + '-' + Date.now().toString().slice(-4), 
+            'code-' + Date.now().toString().slice(-4), 
             productName,
             productDescription,
             Number(productPrice),
@@ -449,13 +449,13 @@ document.addEventListener('DOMContentLoaded', async () => {
     if (document.getElementById('inventoryTableBody')) {
         renderInventory();
         
-        // Asocia el evento de guardar al formulario del modal
+        // Asociar el evento de guardar al formulario del modal
         const productForm = document.getElementById('productForm');
         if (productForm) {
             productForm.addEventListener('submit', saveProduct);
         }
-        
-        // Asocia el evento para abrir el modal en modo "nuevo producto"
+
+        // Asociar el evento para abrir el modal en modo "nuevo producto"
         const addNewProductBtn = document.getElementById('addNewProductBtn');
         if (addNewProductBtn) {
             addNewProductBtn.addEventListener('click', () => setupProductModal(null));

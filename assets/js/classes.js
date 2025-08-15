@@ -9,8 +9,8 @@ export class Product {
         this.code = code;
         this.name = name;
         this.description = description;
-        this.price = Number(price); // Asegurarse de que el precio sea un número
-        this.stock = Number(stock); // Asegurarse de que el stock sea un número
+        this.price = Number(price); 
+        this.stock = Number(stock); 
         this.imageSrc = imageSrc;
         this.category = category;
         this.tags = tags;
@@ -27,7 +27,7 @@ export class CartItem {
     }
 
     get total() {
-        // La operación de multiplicación ahora funciona correctamente
+        
         return this.product.price * this.quantity;
     }
 }
