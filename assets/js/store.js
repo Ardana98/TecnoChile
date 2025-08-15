@@ -264,12 +264,14 @@ function renderInventory() {
             <td>${product.category}</td>
             <td>${product.stock}</td>
             <td>
-                <button class="btn btn-sm btn-warning me-2 edit-btn" data-product-id="${product.id}" data-bs-toggle="modal" data-bs-target="#productModal">
-                    <i class="bi bi-pencil-square"></i> Editar
-                </button>
-                <button class="btn btn-sm btn-danger delete-btn" data-product-id="${product.id}">
-                    <i class="bi bi-trash"></i> Eliminar
-                </button>
+                  <div class="d-flex flex-column gap-2">
+            <button class="btn btn-sm btn-warning edit-btn" data-product-id="${product.id}" data-bs-toggle="modal" data-bs-target="#productModal">
+                <i class="bi bi-pencil-square"></i> Editar
+            </button>
+            <button class="btn btn-sm btn-danger delete-btn" data-product-id="${product.id}">
+                <i class="bi bi-trash"></i> Eliminar
+            </button>
+        </div>
             </td>
         `;
         tableBody.appendChild(row);
