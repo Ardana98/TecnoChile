@@ -465,10 +465,12 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
 });
 
-// Lógica para el formulario de checkout (se puede mover a una función aparte)
+
+
+// Lógica para el formulario de checkout
 const checkoutForm = document.getElementById('checkoutForm');
 if (checkoutForm) {
-    checkoutForm.addEventListener('submit', (event) => {
+    checkoutForm.addEventListener('submit', async (event) => {
         event.preventDefault();
         event.stopPropagation();
         if (checkoutForm.checkValidity()) {
@@ -477,32 +479,32 @@ if (checkoutForm) {
             if (sentEmailDisplay) {
                 sentEmailDisplay.textContent = clientEmail;
             }
-            
-            // 1. Actualizar el stock de los productos comprados
-            store.cart.items.forEach(cartItem => {
-                const product = store.getProductById(cartItem.product.id);
-                if (product) {
-                    product.stock -= cartItem.quantity;
-                }
-            });
-            store.saveProducts(); // Guardar los cambios de stock en localStorage
 
-            // 2. Generar y registrar la boleta en la consola
-            const { subtotal, iva, despatchCharge, total } = store.cart.totalValue;
-            let receipt = `
-*****************************************************
-        BOLETA ELECTRÓNICA - TECNOCHILE
-*****************************************************
+            try {
+                // Verificación y actualización de stock
+                for (const cartItem of store.cart.items) {
+                    const product = store.getProductById(cartItem.product.id);
+                    if (product) {
+                        await store.updateStockAfterPurchase(product.id, cartItem.quantity);
+                    }
+                }
+                
+                // Generación de boleta y vaciado de carrito (código existente)
+                const { subtotal, iva, despatchCharge, total } = store.cart.totalValue;
+                let receipt = `
+                *****************************************************
+                        BOLETA ELECTRÓNICA - TECNOCHILE
+                *****************************************************
 Fecha: ${new Date().toLocaleDateString('es-CL')}
 Cliente: ${document.getElementById('clientName').value}
 Email: ${clientEmail}
 -----------------------------------------------------
 DETALLE DE LA COMPRA:
 `;
-            store.cart.items.forEach(item => {
-                receipt += `${item.product.name} x${item.quantity}  -  $${Math.round(item.product.price).toLocaleString('es-CL')}\n`;
-            });
-            receipt += `
+                store.cart.items.forEach(item => {
+                    receipt += `${item.product.name} x${item.quantity}  -  $${Math.round(item.product.price).toLocaleString('es-CL')}\n`;
+                });
+                receipt += `
 -----------------------------------------------------
 Subtotal Neto:         $${Math.round(subtotal).toLocaleString('es-CL')}
 IVA (19%):             $${Math.round(iva).toLocaleString('es-CL')}
@@ -512,23 +514,28 @@ TOTAL A PAGAR:         $${Math.round(total).toLocaleString('es-CL')}
 *****************************************************
 ¡Gracias por tu compra!
 `;
-            console.log(receipt);
+                console.log(receipt);
 
-            // 3. Vaciar el carrito y actualizar la interfaz
-            store.cart.clear();
-            renderCart();
-            updateCartBadge();
-            
-            // Actualizar la vista de productos si estamos en el catálogo
-            if (document.getElementById('productsGrid')) {
-                renderProducts(store.products, 'productsGrid');
+                store.cart.clear();
+                renderCart();
+                updateCartBadge();
+                
+                if (document.getElementById('productsGrid')) {
+                    renderProducts(store.products, 'productsGrid');
+                }
+                
+                const checkoutModal = bootstrap.Modal.getInstance(document.getElementById('checkoutModal'));
+                checkoutModal.hide();
+                
+                const successModal = new bootstrap.Modal(document.getElementById('successSendModal'));
+                successModal.show();
+                
+                // Llamada a la nueva función asíncrona de notificación
+                await store.sendEmailNotification(clientEmail);
+            } catch (error) {
+                // Manejo de errores si la Promise se rechaza (sin stock)
+                alert(error);
             }
-            
-            const checkoutModal = bootstrap.Modal.getInstance(document.getElementById('checkoutModal'));
-            checkoutModal.hide();
-            
-            const successModal = new bootstrap.Modal(document.getElementById('successSendModal'));
-            successModal.show();
         }
         checkoutForm.classList.add('was-validated');
     }, false);

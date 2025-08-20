@@ -25,6 +25,16 @@ Este proyecto cumple con los siguientes requerimientos, haciendo uso de **Bootst
     * **Listado de Productos:** La página `inventario.html` muestra un listado completo de productos desde `localStorage`, con opciones para **editar** y **eliminar** cada registro.
     * **Creación, Edición y Eliminación:** El sistema permite a un administrador **crear nuevos productos**, **modificar** los datos de productos existentes y **eliminar** productos de forma definitiva.
 
+## ⚡ Programación Asíncrona
+
+Se implementó la programación asíncrona para simular el comportamiento de operaciones de red del mundo real, garantizando que la interfaz de usuario no se congele durante procesos que toman tiempo. Las funcionalidades asíncronas incluyen:
+
+**Carga de Datos Asíncrona:** La lectura del inventario de productos desde productos.json se realiza de forma asíncrona usando fetch() y el patrón async/await.
+
+**Simulación de Operaciones de Servidor:** Las funciones de actualización de stock y notificación por correo simulan la latencia del servidor usando setTimeout(). Esto asegura que las actualizaciones del inventario y los correos de confirmación no sean instantáneos.
+
+**Manejo Asíncrono de Errores:** Al intentar comprar un producto sin stock, el sistema lo detecta de forma asíncrona y muestra un mensaje de error al usuario, evitando que se complete una compra no válida.
+
 ## 📁 Estructura del Proyecto
 
 El proyecto está organizado de la siguiente manera:

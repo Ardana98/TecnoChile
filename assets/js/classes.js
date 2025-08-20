@@ -116,6 +116,25 @@ export class StoreManager {
         this.cart = new Cart();
         this.clientName = localStorage.getItem('clientName') || '';
     }
+     async updateStockAfterPurchase(productId, quantityToBuy) {
+        return new Promise((resolve, reject) => {
+            const product = this.getProductById(productId);
+            if (!product) {
+                return reject("Error: Producto no encontrado.");
+            }
+
+            // Simula la verificación de stock y la actualización en un servidor
+            setTimeout(() => {
+                if (product.stock >= quantityToBuy) {
+                    product.stock -= quantityToBuy;
+                    this.saveProducts(); // Guarda el estado actualizado
+                    resolve();
+                } else {
+                    reject(`Lo sentimos, el producto "${product.name}" no tiene suficiente stock.`);
+                }
+            }, 1000); // Simula 1 segundo de demora
+        });
+    }
 
     async loadProducts() {
         const storedProducts = localStorage.getItem('products');
@@ -132,6 +151,15 @@ export class StoreManager {
             }
         }
     }
+      async sendEmailNotification(email) {
+        return new Promise((resolve) => {
+            console.log(`✉️ Enviando correo de confirmación a: ${email}...`);
+            setTimeout(() => {
+                console.log(`✅ Correo de confirmación enviado con éxito a ${email}.`);
+                resolve();
+            }, 1500); // Simula una demora de 1.5 segundos
+        });
+    }
 
     saveProducts() {
         localStorage.setItem('products', JSON.stringify(this.products));
@@ -146,4 +174,5 @@ export class StoreManager {
         localStorage.setItem('clientName', this.clientName);
         localStorage.setItem('clientSurname', surname);
     }
+    
 }
